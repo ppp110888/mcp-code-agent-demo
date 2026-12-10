@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCP 代码工作台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-mode="replay">
+  <header class="top"><div class="brand"><span aria-hidden="true">⌘</span> MCP 代码工作台</div><span id="environment">连接中</span></header>
+  <main>
+    <section class="intro">
+      <h1>从代码定位到可审查的补丁</h1>
+      <p id="description">查看 Agent 如何查证代码、运行测试并输出 Git diff。</p>
+    </section>
+    <div class="grid">
+      <section class="panel task">
+        <h2>开发任务</h2>
+        <form id="task-form" hidden>
+          <div class="meta" id="repo"></div>
+          <label for="prompt">任务描述</label>
+          <textarea id="prompt" maxlength="4000" rows="5" placeholder="例如，给退款金额计算函数补三个边界测试"></textarea>
+          <label class="check"><input id="write" type="checkbox"> 允许写入配置范围</label>
+          <p class="meta" id="scope"></p>
+          <div class="actions"><button type="submit" id="run">运行任务</button><button type="button" class="secondary" id="resume" disabled>恢复任务</button><button type="button" class="secondary" id="new-task" disabled>新建任务</button></div>
+        </form>
+        <div id="demo-panel" hidden>
+          <h3>补齐退款边界测试</h3>
+          <p>定位退款函数，为零金额、超额退款和小数舍入补测试。观察第一次测试失败后的修正过程。</p>
+          <button id="demo">运行示例</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">正在连接工作台。</p>
+      </section>
+      <section class="panel result" aria-label="任务结果">
+        <div class="result-head"><h2>任务结果</h2><button id="download" class="secondary" disabled>下载补丁</button></div>
+        <p id="result">运行任务后在此查看结果。</p>
+        <h3>工具调用</h3>
+        <ol id="trace" class="trace"><li>等待执行</li></ol>
+        <h3>Git diff</h3>
+        <pre id="diff">等待生成补丁</pre>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

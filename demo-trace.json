@@ -1,0 +1,82 @@
+{
+  "model": "scripted-demo",
+  "first_turn": "Located refund_amount at refund.py:4.",
+  "response": "Added three boundary tests. After inspecting refund.py:8, corrected the rounding assertion. Four tests passed.",
+  "tool_events": [
+    {
+      "event": "tool",
+      "tool": "read_file",
+      "ok": true,
+      "duration_ms": 4,
+      "args": {
+        "path": "test_refund.py"
+      },
+      "exit_code": null
+    },
+    {
+      "event": "tool",
+      "tool": "apply_patch",
+      "ok": true,
+      "duration_ms": 8,
+      "args": {
+        "path": "test_refund.py",
+        "expected_version": "a8741f0c00603389e01b8f462148d13dfa30c619f67384519d839336f77d0381"
+      },
+      "exit_code": null
+    },
+    {
+      "event": "tool",
+      "tool": "run_tests",
+      "ok": true,
+      "duration_ms": 1044,
+      "args": {
+        "targets": [
+          "test_refund.py"
+        ]
+      },
+      "exit_code": 1
+    },
+    {
+      "event": "tool",
+      "tool": "read_file",
+      "ok": true,
+      "duration_ms": 6,
+      "args": {
+        "path": "refund.py"
+      },
+      "exit_code": null
+    },
+    {
+      "event": "tool",
+      "tool": "read_file",
+      "ok": true,
+      "duration_ms": 7,
+      "args": {
+        "path": "test_refund.py"
+      },
+      "exit_code": null
+    },
+    {
+      "event": "tool",
+      "tool": "apply_patch",
+      "ok": true,
+      "duration_ms": 8,
+      "args": {
+        "path": "test_refund.py",
+        "expected_version": "df87ab31036d89609285c47afc59972f8e217e12394bb6ef602afea3790f6001"
+      },
+      "exit_code": null
+    },
+    {
+      "event": "tool",
+      "tool": "run_tests",
+      "ok": true,
+      "duration_ms": 668,
+      "args": {
+        "targets": []
+      },
+      "exit_code": 0
+    }
+  ],
+  "diff": "diff --git a/test_refund.py b/test_refund.py\nindex 5104ea0..cdd08c5 100644\n--- a/test_refund.py\n+++ b/test_refund.py\n@@ -1,7 +1,22 @@\n from decimal import Decimal\n \n+import pytest\n+\n from refund import refund_amount\n \n \n def test_full_refund():\n     assert refund_amount(Decimal(\"20.00\"), Decimal(\"20.00\")) == Decimal(\"20.00\")\n+\n+\n+def test_zero_refund():\n+    assert refund_amount(Decimal(\"0\"), Decimal(\"20\")) == Decimal(\"0.00\")\n+\n+\n+def test_overpayment_rejected():\n+    with pytest.raises(ValueError):\n+        refund_amount(Decimal(\"20.01\"), Decimal(\"20\"))\n+\n+\n+def test_half_up():\n+    assert refund_amount(Decimal(\"1.125\"), Decimal(\"20\")) == Decimal(\"1.13\")\n"
+}
