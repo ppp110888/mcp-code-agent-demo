@@ -2,7 +2,7 @@
 
 MCP 本地代码助手面向使用 Git 管理的 Python 项目。你可以在浏览器工作台里提出代码问题或开发任务，让 Agent 查找函数定义与引用、补单元测试、修复 Ruff 告警，并审查生成的 Git 补丁。
 
-**[下载 Windows、macOS 和 Linux 通用启动包 v0.5.0](https://github.com/ppp110888/mcp-code-agent-demo/releases/download/v0.5.0/mcp-code-agent-local-v0.5.0.zip)** · [版本说明](https://github.com/ppp110888/mcp-code-agent-demo/releases/tag/v0.5.0)
+**[下载 Windows、macOS 和 Linux 通用启动包 v0.6.0](https://github.com/ppp110888/mcp-code-agent-demo/releases/download/v0.6.0/mcp-code-agent-local-v0.6.0.zip)** · [版本说明](https://github.com/ppp110888/mcp-code-agent-demo/releases/tag/v0.6.0)
 
 工作台运行在你自己的电脑上。运行任务需配置云端模型的 API 地址、模型名和 API Key。任务相关的代码片段可能发送到该端点。启动后请打开终端显示的 `http://127.0.0.1:端口/`。
 
@@ -13,7 +13,7 @@ MCP 本地代码助手面向使用 Git 管理的 Python 项目。你可以在浏
 | 代码检索 | 查找 Python 函数、类的定义和引用，定位相关测试，并读取指定文件行。 |
 | 单元测试 | 在授权范围内补测试，在断网 Docker 沙箱里运行 pytest，并查看实际退出码。 |
 | Lint 修复 | 用 Ruff 检查并尝试修复指定 Python 文件里的告警。 |
-| 变更交付 | 在独立 Git worktree 中生成修改，查看工具轨迹、下载 Git diff，并继续或恢复已有任务。 |
+| 变更交付 | 在独立 Git worktree 中生成修改，查看工具轨迹、下载 Git diff，并继续或恢复已有任务。「只改测试文件」的限制会随任务保存。 |
 
 ## 快速开始
 
