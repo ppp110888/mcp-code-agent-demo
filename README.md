@@ -40,4 +40,4 @@ python3 start.py --repo /path/to/project --allow tests
 
 ## 验证情况
 
-Windows 上已验证启动包可以在干净的 Python 环境中安装并启动工作台，也已验证真实本地模型调用 MCP 检索代码。补丁生成、Docker 测试和导出已通过测试端点验证。默认 `qwen3:4b` 的完整编辑和测试流程仍待端到端验证。
+Windows 和 Ubuntu CI 已通过。已在新的 Windows Python 环境验证安装和启动。DeepSeek 已通过退款示例的补丁生成、Docker pytest 和补丁应用验收。
